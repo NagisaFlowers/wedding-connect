@@ -1,0 +1,366 @@
+/* ========================================
+   ADMIN VIEWS - Estilos compartidos
+   (dashboard, clientes, eventos, reportes)
+======================================== */
+
+/* ===== STATS GRID ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    border-color: #c9a96e;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.stat-icon {
+    font-size: 2rem;
+    color: #c9a96e;
+    margin-bottom: 1rem;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.3rem;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+/* ===== TABLE CONTAINER ===== */
+.table-container {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    margin-bottom: 2rem;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.table-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin: 0;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+
+.table-header small {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+/* ===== TABLE ===== */
+.table-admin {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.table-admin thead {
+    background: #faf9f7;
+}
+
+.table-admin thead th {
+    padding: 1rem 1.5rem;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    font-weight: 500;
+    text-align: left;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    white-space: nowrap;
+}
+
+.table-admin tbody td {
+    padding: 1rem 1.5rem;
+    font-size: 0.82rem;
+    border-bottom: 1px solid #f5f4f0;
+    vertical-align: middle;
+    color: #3a3a3a;
+}
+
+.table-admin tbody tr:hover {
+    background: #faf9f7;
+}
+
+.table-admin tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-admin .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: #faf9f7;
+    border: 1px solid #e5e5e5;
+    color: #1a1a1a;
+}
+
+.table-admin .badge-primary { background: #c9a96e; color: #fff; border-color: #c9a96e; }
+.table-admin .badge-success { background: #198754; color: #fff; border-color: #198754; }
+.table-admin .badge-warning { background: #f39c12; color: #fff; border-color: #f39c12; }
+.table-admin .badge-danger  { background: #dc3545; color: #fff; border-color: #dc3545; }
+.table-admin .badge-info    { background: #0d6efd; color: #fff; border-color: #0d6efd; }
+
+/* Botones de acción en tabla */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ddd;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.btn-icon:hover {
+    background: #faf9f7;
+    border-color: #c9a96e;
+    color: #c9a96e;
+}
+
+.btn-icon.btn-icon-danger:hover {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+/* ===== INPUTS ===== */
+.form-control-admin {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    font-size: 0.85rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: border-color 0.3s ease;
+    background: #fff;
+}
+
+.form-control-admin:focus {
+    outline: none;
+    border-color: #c9a96e;
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+}
+
+.form-label-admin {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+}
+
+/* Buscador */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    background: #fff;
+    max-width: 300px;
+}
+
+.search-box i {
+    padding: 0 0.75rem;
+    color: #c9a96e;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    padding: 0.65rem 0.75rem 0.65rem 0;
+    font-size: 0.8rem;
+    font-family: 'Montserrat', sans-serif;
+    background: transparent;
+}
+
+.search-box input:focus {
+    outline: none;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #999;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #e5e5e5;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+}
+
+/* ===== CALENDARIO ===== */
+.calendar-wrapper {
+    padding: 1.5rem 2rem;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.calendar-header h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.calendar-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ddd;
+    background: transparent;
+    color: #666;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.calendar-nav-btn:hover {
+    border-color: #c9a96e;
+    color: #c9a96e;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: #e5e5e5;
+    border: 1px solid #e5e5e5;
+}
+
+.calendar-day-name {
+    background: #faf9f7;
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    font-weight: 500;
+}
+
+.calendar-day {
+    background: #fff;
+    min-height: 90px;
+    padding: 0.5rem;
+    position: relative;
+}
+
+.calendar-day.empty {
+    background: #faf9f7;
+}
+
+.calendar-day.today {
+    background: #fff9f0;
+    border: 1px solid #c9a96e;
+}
+
+.calendar-day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 0.3rem;
+}
+
+.calendar-day.today .calendar-day-number {
+    color: #c9a96e;
+    font-weight: 600;
+}
+
+.calendar-event {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.4rem;
+    margin-bottom: 0.2rem;
+    background: rgba(201, 169, 110, 0.1);
+    border-left: 2px solid #c9a96e;
+    color: #1a1a1a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendar-event.completado { border-left-color: #0d6efd; background: rgba(13,110,253,0.08); }
+.calendar-event.hoy        { border-left-color: #f39c12; background: rgba(243,156,18,0.10); }
+.calendar-event.proximo    { border-left-color: #dc3545; background: rgba(220,53,69,0.08); }
+.calendar-event.programado { border-left-color: #198754; background: rgba(25,135,84,0.08); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .table-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .table-admin thead th,
+    .table-admin tbody td {
+        padding: 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    .calendar-day {
+        min-height: 60px;
+    }
+}

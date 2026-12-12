@@ -1,0 +1,360 @@
+/* ========================================
+   ADMIN PANEL - YUNO 8.0.0
+   Sidebar colapsable en TODOS los dispositivos
+======================================== */
+
+* { box-sizing: border-box; }
+
+body.admin-panel-body {
+    font-family: 'Montserrat', sans-serif;
+    background: #faf9f7;
+    color: #1a1a1a;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    transition: margin-left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* =========================================
+   HEADER con hamburguesa (visible SIEMPRE)
+   ========================================= */
+.mobile-header {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 0 1.25rem;
+    align-items: center;
+    gap: 1rem;
+    z-index: 1001;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.mobile-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-left: auto;
+}
+
+.mobile-hamburger {
+    background: transparent;
+    border: none;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.mobile-hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #c9a96e;
+    transition: all 0.3s ease;
+    border-radius: 1px;
+}
+
+.mobile-hamburger:hover span {
+    background: #fff;
+}
+
+/* =========================================
+   SIDEBAR - Colapsable
+   ========================================= */
+.sidebar {
+    background: #1a1a1a;
+    color: #fff;
+    height: calc(100vh - 60px);
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 260px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+    padding: 2rem 1.5rem 1.5rem;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.sidebar-close-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+.sidebar-close-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.sidebar-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c9a96e, #a88a52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.6rem;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #fff;
+    margin: 0 0 0.3rem;
+    text-transform: uppercase;
+}
+
+.sidebar-header small {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: #c9a96e;
+    text-transform: uppercase;
+}
+
+/* Navegación */
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li { margin-bottom: 0.2rem; }
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 0.9rem;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+}
+
+.sidebar-link i {
+    font-size: 1rem;
+    color: #c9a96e;
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.04);
+}
+
+.sidebar-link.active {
+    color: #fff;
+    background: rgba(201, 169, 110, 0.1);
+    border-left-color: #c9a96e;
+}
+
+.sidebar-divider {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin: 1.2rem 0;
+    list-style: none;
+}
+
+.sidebar-footer {
+    text-align: center;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1.5px;
+    padding-top: 2rem;
+    margin-top: auto;
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+   ========================================= */
+.main-content {
+    margin-left: 0;
+    padding: 5rem 2rem 2rem;
+    min-height: 100vh;
+    transition: margin-left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Cuando el sidebar está abierto en DESKTOP, empujamos el contenido */
+@media (min-width: 993px) {
+    body.sidebar-open-desktop .main-content {
+        margin-left: 260px;
+    }
+}
+
+/* =========================================
+   WELCOME CARD
+   ========================================= */
+.welcome-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.welcome-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin: 0 0 0.5rem;
+    color: #1a1a1a;
+}
+
+.welcome-card .date {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #999;
+    text-transform: uppercase;
+}
+
+.btn-primary-admin {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-primary-admin:hover {
+    background: #c9a96e;
+    color: #fff;
+}
+
+.btn-outline-admin {
+    background: transparent;
+    color: #1a1a1a;
+    border: 1px solid #ddd;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-outline-admin:hover {
+    border-color: #1a1a1a;
+    background: #faf9f7;
+}
+
+/* =========================================
+   ALERTAS
+   ========================================= */
+.alert-admin {
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+    border-left: 3px solid;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.alert-admin-success { background: #f2f9f4; color: #0a3622; border-color: #198754; }
+.alert-admin-danger  { background: #fef5f5; color: #842029; border-color: #dc3545; }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 992px) {
+    .main-content {
+        padding: 5rem 1rem 2rem;
+    }
+
+    .welcome-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .welcome-card h1 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Animación */
+@keyframes scaleIn {
+    from { transform: scale(0.3); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
