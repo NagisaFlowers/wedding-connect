@@ -35,5 +35,8 @@ RUN a2enmod rewrite
 RUN sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
 
 EXPOSE 80
-
+RUN touch storage/logs/laravel.log
+RUN chmod -R 777 storage
+RUN chmod -R 777 bootstrap/cache
+RUN chmod -R 777 /tmp
 CMD ["apache2-foreground"]
