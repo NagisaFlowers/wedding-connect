@@ -35,6 +35,13 @@ RUN a2enmod rewrite
 
 RUN sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
 
+RUN mkdir -p /tmp
+RUN chmod -R 777 /tmp
+
+RUN php artisan config:clear || true
+RUN php artisan cache:clear || true
+RUN php artisan route:clear || true
+RUN php artisan view:clear || true
 EXPOSE 80
 
 CMD ["apache2-foreground"]
