@@ -10,8 +10,17 @@ RUN apt-get update && apt-get install -y \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
     libonig-dev \
+    libpq-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install pdo_mysql zip gd mbstring opcache
+    && docker-php-ext-install \
+        pdo_mysql \
+        pdo_pgsql \
+        zip \
+        gd \
+        mbstring \
+        opcache \
+    && rm -rf /var/lib/apt/lists/*
+
 
 # Instala Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
