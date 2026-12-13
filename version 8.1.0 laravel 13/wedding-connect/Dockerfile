@@ -1,5 +1,6 @@
 FROM php:8.4-apache
 
+# Instala dependencias y extensiones de PHP necesarias para Laravel
 RUN apt-get update && apt-get install -y \
     git \
     unzip \
@@ -8,39 +9,40 @@ RUN apt-get update && apt-get install -y \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
- && docker-php-ext-configure gd --with-freetype --with-jpeg \
- && docker-php-ext-install pdo_mysql zip gd
+    libonig-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_mysql zip gd mbstring opcache
 
+# Instala Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
+# Directorio de trabajo
 WORKDIR /var/www/html
 
+# Copia el proyecto
 COPY . .
 
+# Instala dependencias de producción
 RUN composer install --no-dev --optimize-autoloader
 
-RUN mkdir -p storage/framework/cache/data
-RUN mkdir -p storage/framework/sessions
-RUN mkdir -p storage/framework/views
-RUN mkdir -p storage/logs
-RUN mkdir -p bootstrap/cache
-RUN mkdir -p /tmp
+# Prepara directorios y permisos
+RUN mkdir -p storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/logs \
+    bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
-RUN chmod -R 777 storage
-RUN chmod -R 777 bootstrap/cache
-RUN chmod -R 777 /tmp
+# Configura Apache para que apunte a la carpeta /public
+RUN a2enmod rewrite \
+    && sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
 
-RUN a2enmod rewrite
+# Copia el script de arranque
+COPY docker-entrypoint.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
-RUN sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
+# Render usa el puerto 10000 por defecto [citation:13]
+EXPOSE 10000
 
-EXPOSE 80
-RUN touch storage/logs/laravel.log
-RUN chmod -R 777 storage
-RUN chmod -R 777 bootstrap/cache
-RUN chmod -R 777 /tmp
-RUN echo "display_errors=On" > /usr/local/etc/php/conf.d/errors.ini
-RUN echo "display_startup_errors=On" >> /usr/local/etc/php/conf.d/errors.ini
-RUN echo "error_reporting=E_ALL" >> /usr/local/etc/php/conf.d/errors.ini
-RUN echo "log_errors=On" >> /usr/local/etc/php/conf.d/errors.ini
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["apache2-foreground"]
