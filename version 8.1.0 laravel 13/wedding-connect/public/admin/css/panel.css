@@ -1,0 +1,845 @@
+/* ========================================
+   ADMIN PANEL - YUNO 8.0.0
+   Sidebar colapsable en TODOS los dispositivos
+======================================== */
+
+* { box-sizing: border-box; }
+
+body.admin-panel-body {
+    font-family: 'Montserrat', sans-serif;
+    background: #faf9f7;
+    color: #1a1a1a;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    transition: margin-left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* =========================================
+   HEADER con hamburguesa (visible SIEMPRE)
+   ========================================= */
+.mobile-header {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 0 1.25rem;
+    align-items: center;
+    gap: 1rem;
+    z-index: 1001;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.mobile-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-left: auto;
+}
+
+.mobile-hamburger {
+    background: transparent;
+    border: none;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.mobile-hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #c9a96e;
+    transition: all 0.3s ease;
+    border-radius: 1px;
+}
+
+.mobile-hamburger:hover span {
+    background: #fff;
+}
+
+/* =========================================
+   SIDEBAR - Colapsable
+   ========================================= */
+.sidebar {
+    background: #1a1a1a;
+    color: #fff;
+    height: calc(100vh - 60px);
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 260px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+    padding: 2rem 1.5rem 1.5rem;
+    transform: translateX(-100%);
+    transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.sidebar-close-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+.sidebar-close-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.sidebar-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c9a96e, #a88a52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.6rem;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #fff;
+    margin: 0 0 0.3rem;
+    text-transform: uppercase;
+}
+
+.sidebar-header small {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: #c9a96e;
+    text-transform: uppercase;
+}
+
+/* Navegación */
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li { margin-bottom: 0.2rem; }
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 0.9rem;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+}
+
+.sidebar-link i {
+    font-size: 1rem;
+    color: #c9a96e;
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.04);
+}
+
+.sidebar-link.active {
+    color: #fff;
+    background: rgba(201, 169, 110, 0.1);
+    border-left-color: #c9a96e;
+}
+
+.sidebar-divider {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin: 1.2rem 0;
+    list-style: none;
+}
+
+.sidebar-footer {
+    text-align: center;
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1.5px;
+    padding-top: 2rem;
+    margin-top: auto;
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+   ========================================= */
+.main-content {
+    margin-left: 0;
+    padding: 5rem 2rem 2rem;
+    min-height: 100vh;
+    transition: margin-left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Cuando el sidebar está abierto en DESKTOP, empujamos el contenido */
+@media (min-width: 993px) {
+    body.sidebar-open-desktop .main-content {
+        margin-left: 260px;
+    }
+}
+
+/* =========================================
+   WELCOME CARD
+   ========================================= */
+.welcome-card {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.06);
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.welcome-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin: 0 0 0.5rem;
+    color: #1a1a1a;
+}
+
+.welcome-card .date {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #999;
+    text-transform: uppercase;
+}
+
+.btn-primary-admin {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-primary-admin:hover {
+    background: #c9a96e;
+    color: #fff;
+}
+
+.btn-outline-admin {
+    background: transparent;
+    color: #1a1a1a;
+    border: 1px solid #ddd;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.btn-outline-admin:hover {
+    border-color: #1a1a1a;
+    background: #faf9f7;
+}
+
+/* =========================================
+   ALERTAS
+   ========================================= */
+.alert-admin {
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+    border-left: 3px solid;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.alert-admin-success { background: #f2f9f4; color: #0a3622; border-color: #198754; }
+.alert-admin-danger  { background: #fef5f5; color: #842029; border-color: #dc3545; }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 992px) {
+    .main-content {
+        padding: 5rem 1rem 2rem;
+    }
+
+    .welcome-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .welcome-card h1 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Animación */
+@keyframes scaleIn {
+    from { transform: scale(0.3); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================
+   MODO OSCURO
+   ========================================= */
+body.dark-mode {
+    --color-dark: #e5e5e5;
+    --color-darker: #0d0d0d;
+    --color-cream: #1a1a1a;
+    --color-light: #2a2a2a;
+    --color-lighter: #0d0d0d;
+    --color-gray: #999;
+    --color-gray-dark: #ccc;
+    --color-gray-light: #333;
+
+    background: #1a1a1a;
+    color: #e5e5e5;
+}
+
+body.dark-mode .sidebar {
+    background: #0d0d0d;
+}
+
+body.dark-mode .main-content {
+    background: #1a1a1a;
+}
+
+body.dark-mode .table-container,
+body.dark-mode .welcome-card,
+body.dark-mode .stat-card,
+body.dark-mode .empty-state {
+    background: #2a2a2a;
+    border-color: #333;
+    color: #e5e5e5;
+}
+
+body.dark-mode .table-admin thead {
+    background: #333;
+}
+
+body.dark-mode .table-admin tbody tr:hover {
+    background: #333;
+}
+
+body.dark-mode .table-admin tbody td {
+    color: #ccc;
+    border-color: #333;
+}
+
+body.dark-mode .table-header {
+    border-color: #333;
+}
+
+body.dark-mode .table-header h4,
+body.dark-mode .page-header h1,
+body.dark-mode .section-title {
+    color: #e5e5e5;
+}
+
+body.dark-mode .form-control-admin,
+body.dark-mode .form-select {
+    background: #333;
+    border-color: #444;
+    color: #e5e5e5;
+}
+
+body.dark-mode .form-control-admin:focus,
+body.dark-mode .form-select:focus {
+    background: #333;
+    color: #e5e5e5;
+}
+
+body.dark-mode .modal-content {
+    background: #2a2a2a;
+    color: #e5e5e5;
+}
+
+body.dark-mode .modal-body {
+    background: #2a2a2a;
+    color: #e5e5e5;
+}
+
+body.dark-mode .search-box {
+    background: #333;
+    border-color: #444;
+}
+
+body.dark-mode .search-box input {
+    background: #333;
+    color: #e5e5e5;
+}
+
+body.dark-mode .btn-outline-admin {
+    border-color: #444;
+    color: #e5e5e5;
+}
+
+body.dark-mode .btn-outline-admin:hover {
+    background: #333;
+}
+
+body.dark-mode .empty-state h5 {
+    color: #e5e5e5;
+}
+
+/* =========================================
+   MODO OSCURO - CORRECCIÓN DE TEXTOS
+   ========================================= */
+
+/* Títulos y textos principales */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode div,
+body.dark-mode label,
+body.dark-mode small,
+body.dark-mode strong,
+body.dark-mode td,
+body.dark-mode th {
+    color: #e5e5e5;
+}
+
+/* Textos específicos de componentes */
+body.dark-mode .section-title,
+body.dark-mode .page-header h1,
+body.dark-mode .table-header h4,
+body.dark-mode .welcome-card h1 {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .section-description,
+body.dark-mode .table-header small,
+body.dark-mode .welcome-card .date {
+    color: #999 !important;
+}
+
+/* Labels de formularios */
+body.dark-mode .form-label-admin,
+body.dark-mode .form-label {
+    color: #aaa !important;
+}
+
+/* Textos en tablas */
+body.dark-mode .table-admin tbody td {
+    color: #ccc !important;
+}
+
+body.dark-mode .table-admin tbody td strong {
+    color: #fff !important;
+}
+
+/* Inputs */
+body.dark-mode .form-control-admin,
+body.dark-mode .form-select,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #2a2a2a !important;
+    border-color: #444 !important;
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #666 !important;
+}
+
+/* Modales */
+body.dark-mode .modal-content,
+body.dark-mode .modal-body,
+body.dark-mode .modal-footer {
+    background: #2a2a2a !important;
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .modal-body p,
+body.dark-mode .modal-body strong,
+body.dark-mode .modal-body h3,
+body.dark-mode .modal-body h5,
+body.dark-mode .modal-body h6 {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .modal-body .text-muted,
+body.dark-mode .modal-body small {
+    color: #999 !important;
+}
+
+/* Cards de estadísticas */
+body.dark-mode .stat-card,
+body.dark-mode .stat-number {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .stat-label {
+    color: #999 !important;
+}
+
+/* Empty state */
+body.dark-mode .empty-state h5 {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .empty-state p {
+    color: #999 !important;
+}
+
+/* Tarjetas de clientes */
+body.dark-mode .tarjeta-cliente {
+    background: #2a2a2a !important;
+    border-color: #444 !important;
+}
+
+body.dark-mode .tarjeta-cliente h5 {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .tarjeta-cliente div[style*="color: #666"] {
+    color: #999 !important;
+}
+
+/* Buscador */
+body.dark-mode .search-box {
+    background: #2a2a2a !important;
+    border-color: #444 !important;
+}
+
+body.dark-mode .search-box input {
+    background: #2a2a2a !important;
+    color: #e5e5e5 !important;
+}
+
+/* Botones outline */
+body.dark-mode .btn-outline-admin {
+    background: transparent !important;
+    border-color: #555 !important;
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .btn-outline-admin:hover {
+    background: #333 !important;
+    border-color: #777 !important;
+}
+
+/* Botones icon */
+body.dark-mode .btn-icon {
+    border-color: #444 !important;
+    color: #ccc !important;
+}
+
+body.dark-mode .btn-icon:hover {
+    background: #333 !important;
+    color: #c9a96e !important;
+}
+
+/* Badges */
+body.dark-mode .badge {
+    background: #333 !important;
+    border-color: #444 !important;
+    color: #e5e5e5 !important;
+}
+
+/* Paginación */
+body.dark-mode .page-link {
+    background: #2a2a2a !important;
+    border-color: #444 !important;
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode .page-item.active .page-link {
+    background: #c9a96e !important;
+    border-color: #c9a96e !important;
+    color: #1a1a1a !important;
+}
+
+/* Alertas */
+body.dark-mode .alert-admin-success {
+    background: #1a3a2a !important;
+    color: #7dd87d !important;
+}
+
+body.dark-mode .alert-admin-danger {
+    background: #3a1a1a !important;
+    color: #ff8888 !important;
+}
+
+/* Footer del sidebar */
+body.dark-mode .sidebar-footer {
+    color: rgba(255,255,255,0.4) !important;
+}
+
+/* Texto muted general */
+body.dark-mode .text-muted {
+    color: #999 !important;
+}
+
+/* Enlaces */
+body.dark-mode a {
+    color: #c9a96e;
+}
+
+body.dark-mode a:hover {
+    color: #e5c98a;
+}
+
+/* Textos con color específico */
+body.dark-mode [style*="color: #1a1a1a"],
+body.dark-mode [style*="color:#1a1a1a"],
+body.dark-mode [style*="color: #333"],
+body.dark-mode [style*="color:#333"],
+body.dark-mode [style*="color: #666"],
+body.dark-mode [style*="color:#666"] {
+    color: #e5e5e5 !important;
+}
+
+/* Títulos de modales con fondo oscuro */
+body.dark-mode .modal-title {
+    color: #e5e5e5 !important;
+}
+
+/* Código de verificación */
+body.dark-mode .code-input {
+    background: #2a2a2a !important;
+    color: #e5e5e5 !important;
+    border-color: #444 !important;
+}
+
+/* Inputs de fecha (calendario nativo) */
+body.dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* Select options */
+body.dark-mode select option {
+    background: #2a2a2a !important;
+    color: #e5e5e5 !important;
+}
+
+/* Tabla header en modo oscuro */
+body.dark-mode .table-admin thead {
+    background: #333 !important;
+}
+
+body.dark-mode .table-admin thead th {
+    color: #e5e5e5 !important;
+}
+
+/* Hover en filas de tabla */
+body.dark-mode .table-admin tbody tr:hover {
+    background: #333 !important;
+}
+
+/* Separadores */
+body.dark-mode .table-admin tbody td {
+    border-color: #333 !important;
+}
+
+/* Textos en negrita dentro de tablas */
+body.dark-mode .table-admin tbody td strong,
+body.dark-mode .table-admin tbody td b {
+    color: #fff !important;
+}
+
+/* Números de stats */
+body.dark-mode .stat-number {
+    color: #c9a96e !important;
+}
+
+/* Título del welcome card */
+body.dark-mode .welcome-card h1 {
+    color: #e5e5e5 !important;
+}
+
+/* Fechas y textos secundarios */
+body.dark-mode .welcome-card .date,
+body.dark-mode .table-header small {
+    color: #999 !important;
+}
+
+/* Títulos de section */
+body.dark-mode .section-title {
+    color: #e5e5e5 !important;
+}
+
+/* Texto del sidebar (ya está en blanco, pero por si acaso) */
+body.dark-mode .sidebar-link {
+    color: rgba(255,255,255,0.65) !important;
+}
+
+body.dark-mode .sidebar-link:hover,
+body.dark-mode .sidebar-link.active {
+    color: #fff !important;
+}
+
+/* Header del sidebar */
+body.dark-mode .sidebar-header h4 {
+    color: #fff !important;
+}
+
+/* Email/teléfono en tabla */
+body.dark-mode .table-admin tbody td a {
+    color: #c9a96e !important;
+}
+
+body.dark-mode .table-admin tbody td a:hover {
+    color: #e5c98a !important;
+}
+
+/* Formulario dentro de modal */
+body.dark-mode .modal-body .form-control-admin {
+    background: #333 !important;
+    border-color: #555 !important;
+    color: #e5e5e5 !important;
+}
+
+/* Placeholder en inputs oscuros */
+body.dark-mode .form-control-admin::placeholder {
+    color: #666 !important;
+}
+
+/* Botón cancelar en modales */
+body.dark-mode .modal-footer .btn[data-bs-dismiss="modal"] {
+    border-color: #555 !important;
+    color: #e5e5e5 !important;
+}
+
+/* Fondo de página */
+body.dark-mode {
+    background: #1a1a1a !important;
+}
+
+body.dark-mode .main-content {
+    background: #1a1a1a !important;
+}
+
+/* Cards y contenedores */
+body.dark-mode .table-container,
+body.dark-mode .welcome-card {
+    background: #2a2a2a !important;
+    border-color: #333 !important;
+}
+
+/* Texto en cards de estadísticas */
+body.dark-mode .stat-card .stat-label {
+    color: #999 !important;
+}
+
+/* Texto en el header de tabla */
+body.dark-mode .table-header h4 {
+    color: #e5e5e5 !important;
+}
+
+/* Cualquier td con color inline */
+body.dark-mode td {
+    color: #ccc !important;
+}
+
+body.dark-mode th {
+    color: #e5e5e5 !important;
+}
+
+/* Modal de mensaje */
+body.dark-mode #modalVerMensaje .modal-body p,
+body.dark-mode #modalVerMensaje .modal-body strong {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode #modalVerMensaje div[style*="background:#faf9f7"] {
+    background: #333 !important;
+}
+
+body.dark-mode #modalVerMensaje #mensajeClienteTexto {
+    color: #e5e5e5 !important;
+}
+
+body.dark-mode #modalVerMensaje #mensajeClienteNombre {
+    color: #c9a96e !important;
+}
