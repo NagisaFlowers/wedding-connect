@@ -1,5 +1,0 @@
-.env
-node_modules
-.git
-storage/logs/*
-public/build/hot
