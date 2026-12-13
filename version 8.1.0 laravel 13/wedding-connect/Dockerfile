@@ -39,4 +39,8 @@ RUN touch storage/logs/laravel.log
 RUN chmod -R 777 storage
 RUN chmod -R 777 bootstrap/cache
 RUN chmod -R 777 /tmp
+RUN echo "display_errors=On" > /usr/local/etc/php/conf.d/errors.ini
+RUN echo "display_startup_errors=On" >> /usr/local/etc/php/conf.d/errors.ini
+RUN echo "error_reporting=E_ALL" >> /usr/local/etc/php/conf.d/errors.ini
+RUN echo "log_errors=On" >> /usr/local/etc/php/conf.d/errors.ini
 CMD ["apache2-foreground"]
