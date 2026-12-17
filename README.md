@@ -20,7 +20,7 @@ para version 6.1 omega >> solo se cambio diseño y colores lo demas sigue igual 
 
 para version 7.0 >> se haran dos propuestas de diseño visual a como cristina lo pidio "colores elegantes y sobrios, tipografia como en el pdf que mando", se añadio galeria de mas fotos y respaldo de base de datos
 
-para version 8.0.0 >> se implemento framework laravel 13
+para version 8.0.0 >> se implemento framework laravel 13, se le nombra sistema de gestion yuno al panel de actividades
 
 para version 8.1.0 >> se escondio acceso al panel se ingresa con link escondido, nuevo login , añadio cotizaciones, actividad
 ,intentos de login y modo oscuro, mejoras en modal al eliminar y editar
